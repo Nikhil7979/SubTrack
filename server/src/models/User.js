@@ -9,7 +9,7 @@ const userSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     passwordHash: { type: String, required: true },
     monthlyBudget: { type: Number, default: 0, min: 0 }, // FR-12 (0 = no limit set)
-    currency: { type: String, enum: CURRENCIES, default: 'EUR' }, // display currency, no conversion
+    currency: { type: String, enum: CURRENCIES, default: 'EUR' }, // display currency; changing it converts the stored amounts (see authService.updateProfile)
     tokenVersion: { type: Number, default: 0 }, // incremented on logout / password change (FR-03)
     resetTokenHash: { type: String },
     resetTokenExpires: { type: Date },

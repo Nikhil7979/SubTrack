@@ -1,17 +1,26 @@
-# Local development: MongoDB + API. Run the client separately with `npm run dev` in /client.
+# SubTrack: start everything with   docker compose up --build
+# Then open http://localhost:5001  (database, API and web client in two containers).
+# Optional settings (JWT_SECRET, SMTP_*, BREVO_API_KEY, ...) can be put in a file named .env next to this file.
 services:
   mongo:
     image: mongo:7
-    ports: ["27017:27017"]
+    ports: ["127.0.0.1:27017:27017"]   # only needed if you run the API outside Docker (npm run dev)
     volumes: [mongo-data:/data/db]
-  api:
-    build: ./server
+  app:
+    build: .
     ports: ["5001:5001"]
     environment:
       PORT: 5001
       MONGO_URI: mongodb://mongo:27017/subtrack
-      JWT_SECRET: dev-only-secret-change-me
-      CLIENT_ORIGIN: http://localhost:5173
+      JWT_SECRET: ${JWT_SECRET:-change-me-for-a-real-deployment}
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:5001}
+      MAIL_FROM: ${MAIL_FROM:-SubTrack <no-reply@subtrack.local>}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
     depends_on: [mongo]
+    restart: unless-stopped
 volumes:
   mongo-data:

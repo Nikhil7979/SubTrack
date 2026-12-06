@@ -1,0 +1,20 @@
+# Render "Blueprint": lets Render create the web service from this repository.
+# The database is MongoDB Atlas (free M0 cluster); its connection string is entered in the Render dashboard.
+services:
+  - type: web
+    name: subtrack
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false

@@ -73,7 +73,7 @@ export default function Settings({ data, refresh, onLogout }) {
             </select>
           </label>
           <Msg {...(msg.cur || {})} />
-          <p className="muted small"><a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer">Rates By Exchange Rate API</a></p>
+          <p className="muted small"><a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer">Rates by Exchange Rate API</a></p>
         </div>
       </section>
 

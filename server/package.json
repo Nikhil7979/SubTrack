@@ -1,6 +1,6 @@
 {
   "name": "subtrack-server",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "SubTrack REST API (Express, MongoDB, JWT)",
   "main": "src/server.js",
   "scripts": {
